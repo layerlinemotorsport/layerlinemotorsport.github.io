@@ -1,0 +1,405 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Layer Line Motorsport | 3D Printing & Custom Sim Rigs</title>
+<style>
+  :root {
+    --bg: #0f0f11;
+    --surface: #18181b;
+    --surface-hover: #222226;
+    --red: #e10600;
+    --red-dark: #b30500;
+    --text: #f4f4f5;
+    --muted: #a1a1aa;
+    --border: #27272a;
+  }
+  * {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+  }
+  body {
+    background-color: var(--bg);
+    color: var(--text);
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    line-height: 1.6;
+  }
+  a {
+    color: inherit;
+    text-decoration: none;
+  }
+  header {
+    background: linear-gradient(135deg, #141416 0%, #1f1212 100%);
+    border-bottom: 2px solid var(--red);
+    padding: 3.5rem 1.5rem;
+    text-align: center;
+  }
+  .badge-pill {
+    display: inline-block;
+    background: rgba(225, 6, 0, 0.15);
+    border: 1px solid var(--red);
+    color: #ff4d4d;
+    font-size: 0.75rem;
+    font-weight: 700;
+    letter-spacing: 1.5px;
+    padding: 0.3rem 0.85rem;
+    border-radius: 999px;
+    text-transform: uppercase;
+    margin-bottom: 1rem;
+  }
+  h1 {
+    font-size: clamp(2rem, 5vw, 3.2rem);
+    font-weight: 900;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    font-style: italic;
+  }
+  h1 span {
+    color: var(--red);
+  }
+  .tagline {
+    color: var(--muted);
+    font-size: 1.1rem;
+    max-width: 600px;
+    margin: 0.75rem auto 1.75rem;
+  }
+  .cta-group {
+    display: flex;
+    gap: 1rem;
+    justify-content: center;
+    flex-wrap: wrap;
+    margin-bottom: 1.5rem;
+  }
+  .btn {
+    padding: 0.75rem 1.5rem;
+    border-radius: 6px;
+    font-weight: 700;
+    font-size: 0.95rem;
+    transition: 0.2s ease;
+    cursor: pointer;
+    border: none;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+  }
+  .btn-primary {
+    background: var(--red);
+    color: #fff;
+  }
+  .btn-primary:hover {
+    background: var(--red-dark);
+  }
+  .btn-secondary {
+    background: var(--surface);
+    color: var(--text);
+    border: 1px solid var(--border);
+  }
+  .btn-secondary:hover {
+    background: var(--surface-hover);
+  }
+  .social-bar {
+    display: flex;
+    gap: 0.75rem;
+    justify-content: center;
+    flex-wrap: wrap;
+  }
+  .social-link {
+    background: rgba(255, 255, 255, 0.04);
+    border: 1px solid var(--border);
+    color: var(--muted);
+    padding: 0.45rem 0.95rem;
+    border-radius: 6px;
+    font-size: 0.85rem;
+    font-weight: 600;
+    transition: 0.2s ease;
+  }
+  .social-link:hover {
+    color: #fff;
+    border-color: var(--red);
+    background: rgba(225, 6, 0, 0.12);
+  }
+  main {
+    max-width: 1000px;
+    margin: 0 auto;
+    padding: 3rem 1.5rem;
+  }
+  section {
+    margin-bottom: 3.5rem;
+  }
+  h2 {
+    font-size: 1.5rem;
+    text-transform: uppercase;
+    font-style: italic;
+    letter-spacing: 0.5px;
+    border-left: 4px solid var(--red);
+    padding-left: 0.75rem;
+    margin-bottom: 1.5rem;
+  }
+  .grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 1.25rem;
+  }
+  .video-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
+    gap: 1.25rem;
+  }
+  .card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 1.5rem;
+  }
+  .card h3 {
+    font-size: 1.1rem;
+    margin-bottom: 0.5rem;
+    color: #fff;
+  }
+  .card p, .card li {
+    color: var(--muted);
+    font-size: 0.95rem;
+  }
+  .card ul {
+    list-style: none;
+    margin-top: 0.5rem;
+  }
+  .card li {
+    padding: 0.35rem 0;
+    border-bottom: 1px solid var(--border);
+  }
+  .card li:last-child {
+    border-bottom: none;
+  }
+  .card li strong {
+    color: var(--text);
+  }
+  .video-embed {
+    position: relative;
+    width: 100%;
+    padding-bottom: 56.25%;
+    background: #09090b;
+    border: 1px dashed #3f3f46;
+    border-radius: 6px;
+    margin-bottom: 1rem;
+    overflow: hidden;
+  }
+  .video-embed iframe {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    border: 0;
+  }
+  .video-placeholder {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    padding: 1rem;
+    color: var(--muted);
+  }
+  .play-icon {
+    width: 44px;
+    height: 44px;
+    border-radius: 50%;
+    background: rgba(225, 6, 0, 0.2);
+    border: 1px solid var(--red);
+    color: var(--red);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.1rem;
+    margin-bottom: 0.5rem;
+  }
+  .video-tag {
+    display: inline-block;
+    font-size: 0.72rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.8px;
+    color: #ff4d4d;
+    margin-bottom: 0.35rem;
+  }
+  .code-box {
+    background: #09090b;
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    padding: 1rem;
+    font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+    font-size: 0.82rem;
+    color: #e4e4e7;
+    overflow-x: auto;
+    white-space: pre;
+    margin-top: 1rem;
+  }
+  footer {
+    border-top: 1px solid var(--border);
+    text-align: center;
+    padding: 2.5rem 1.5rem;
+    color: var(--muted);
+    font-size: 0.9rem;
+  }
+  footer .social-bar {
+    margin-bottom: 1.25rem;
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="badge-pill">3D Printing &bull; Custom Sim Rigs &bull; Track Runs</div>
+  <h1>Layer Line <span>Motorsport</span></h1>
+  <p class="tagline">Where 3D printing meets high-torque sim racing. Custom CAD hardware, cockpit fabrication, and 21Nm direct-drive testing.</p>
+  
+  <div class="cta-group">
+    <a href="https://www.youtube.com/@LayerLineMotorsport" target="_blank" rel="noopener" class="btn btn-primary">Subscribe on YouTube (@LayerLineMotorsport)</a>
+    <a href="#videos" class="btn btn-secondary">Watch Latest Builds</a>
+  </div>
+
+  <!-- Social Media & 3D Model Profile Links -->
+  <div class="social-bar">
+    <a href="https://www.youtube.com/@LayerLineMotorsport" target="_blank" rel="noopener" class="social-link">YouTube</a>
+    <a href="https://www.instagram.com/layerlinemotorsport" target="_blank" rel="noopener" class="social-link">Instagram</a>
+    <a href="https://www.tiktok.com/@layerlinemotorsport" target="_blank" rel="noopener" class="social-link">TikTok</a>
+    <a href="https://www.printables.com/@LayerLineMotorsport" target="_blank" rel="noopener" class="social-link">Printables (.STL)</a>
+    <a href="https://makerworld.com/@LayerLineMotorsport" target="_blank" rel="noopener" class="social-link">MakerWorld</a>
+  </div>
+</header>
+
+<main>
+  <section id="videos">
+    <h2>Featured Videos &amp; Shorts</h2>
+    <div class="video-grid">
+      
+      <!-- VIDEO SLOT 1: Replace VIDEO_ID_1 in the iframe when published -->
+      <div class="card">
+        <div class="video-embed">
+          <!-- Uncomment and paste your YouTube Video ID below when live:
+          <iframe src="https://www.youtube.com/embed/VIDEO_ID_1" title="Custom 3D Printed 1800R Sim Dash Assembly" allowfullscreen></iframe>
+          -->
+          <div class="video-placeholder">
+            <div class="play-icon">&#9654;</div>
+            <strong>Video Slot #1 Ready</strong>
+            <span style="font-size: 0.8rem;">Paste YouTube Video ID in index.html</span>
+          </div>
+        </div>
+        <span class="video-tag">YouTube Short &bull; Build Log</span>
+        <h3>3D Printing a Custom 1800R Sim Dash</h3>
+        <p>Splitting a 500mm sculpted dashboard into modular Rapid PETG sections, prepping lap joints, and gluing with 4-minute epoxy.</p>
+      </div>
+
+      <!-- VIDEO SLOT 2: Replace VIDEO_ID_2 in the iframe when published -->
+      <div class="card">
+        <div class="video-embed">
+          <!-- Uncomment and paste your YouTube Video ID below when live:
+          <iframe src="https://www.youtube.com/embed/VIDEO_ID_2" title="21Nm Direct Drive Stress Test" allowfullscreen></iframe>
+          -->
+          <div class="video-placeholder">
+            <div class="play-icon">&#9654;</div>
+            <strong>Video Slot #2 Ready</strong>
+            <span style="font-size: 0.8rem;">Paste YouTube Video ID in index.html</span>
+          </div>
+        </div>
+        <span class="video-tag">Full Build &bull; Cockpit Test</span>
+        <h3>Testing 3D Printed Parts Under 21Nm Torque</h3>
+        <p>Mounting the assembled dash behind the MOZA R21 Ultra wheelbase and putting the epoxy seams through heavy force feedback.</p>
+      </div>
+
+      <!-- VIDEO SLOT 3: Replace VIDEO_ID_3 in the iframe when published -->
+      <div class="card">
+        <div class="video-embed">
+          <!-- Uncomment and paste your YouTube Video ID below when live:
+          <iframe src="https://www.youtube.com/embed/VIDEO_ID_3" title="Onboard Track & Touge Run" allowfullscreen></iframe>
+          -->
+          <div class="video-placeholder">
+            <div class="play-icon">&#9654;</div>
+            <strong>Video Slot #3 Ready</strong>
+            <span style="font-size: 0.8rem;">Paste YouTube Video ID in index.html</span>
+          </div>
+        </div>
+        <span class="video-tag">Onboard &bull; Gameplay</span>
+        <h3>Full Cockpit POV: Touge &amp; Circuit Runs</h3>
+        <p>Raw onboard driving footage with triple 32&quot; + 49&quot; ultrawide immersion and custom 3D-printed cockpit hardware.</p>
+      </div>
+
+    </div>
+  </section>
+
+  <section id="about">
+    <h2>About The Channel</h2>
+    <div class="card">
+      <p>Welcome to <strong>Layer Line Motorsport</strong>. Follow along as I design, print, and assemble custom sim racing hardware from scratch—starting with a modular 1800R sculpted dash—and put every part to the test on a 21Nm direct-drive cockpit. Expect practical CAD &amp; 3D-printing workflows, DIY rig mods, and raw onboard track &amp; touge runs.</p>
+    </div>
+  </section>
+
+  <section id="rig-specs">
+    <h2>Rig &amp; Workshop Loadout</h2>
+    <div class="grid">
+      <div class="card">
+        <h3>Sim Cockpit Hardware</h3>
+        <ul>
+          <li><strong>Wheelbase:</strong> MOZA R21 Ultra (21Nm Direct Drive)</li>
+          <li><strong>Chassis:</strong> 40120 Aluminum Profile Rig</li>
+          <li><strong>Seat:</strong> Custom Holden VF SS Car Seat</li>
+          <li><strong>Displays:</strong> Triple 32&quot; + 49&quot; Ultrawide Quad Setup</li>
+        </ul>
+      </div>
+      <div class="card">
+        <h3>3D Printing &amp; Fabrication</h3>
+        <ul>
+          <li><strong>Printer:</strong> Flashforge Adventurer 5M Pro</li>
+          <li><strong>Filament:</strong> Matte Black &amp; Red Rapid PETG</li>
+          <li><strong>CAD Software:</strong> OpenSCAD</li>
+          <li><strong>Bonding:</strong> 4-Min Epichlorohydrin Epoxy &amp; Lap Joints</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section id="builds">
+    <h2>Featured Builds &amp; Downloads</h2>
+    <div class="grid">
+      <div class="card">
+        <h3>Modular 1800R Sculpted Dash</h3>
+        <p>Multi-piece curved sim dashboard split into outer pods, stepped extension joiners, and center module to print cleanly on standard build plates and lock together against 21Nm torque vibration.</p>
+      </div>
+      <div class="card">
+        <h3>3D-Printable Dash Badge (OpenSCAD)</h3>
+        <p>75mm &times; 22mm multi-color dash emblem with a Z = 2.0mm filament-swap pause for Matte Black and Racing Red Rapid PETG.</p>
+        <div class="code-box">$fn = 64;
+badge_w = 75; badge_h = 22; base_t = 2.0; raise_t = 1.2;
+module rounded_plate(w, h, r, t) {
+  linear_extrude(height = t) offset(r = r) offset(delta = -r) square([w, h], center = true);
+}
+difference() {
+  rounded_plate(badge_w, badge_h, 3, base_t);
+}
+translate([6.5, 2.6, base_t]) linear_extrude(height = raise_t)
+  text("LAYER LINE", size = 5.4, font = "Liberation Sans:style=Bold Italic", halign = "center", valign = "center");
+translate([6.0, -4.3, base_t]) linear_extrude(height = raise_t)
+  text("MOTORSPORT", size = 4.0, font = "Liberation Sans:style=Bold Italic", halign = "center", valign = "center");</div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="social-bar">
+    <a href="https://www.youtube.com/@LayerLineMotorsport" target="_blank" rel="noopener" class="social-link">YouTube</a>
+    <a href="https://www.instagram.com/layerlinemotorsport" target="_blank" rel="noopener" class="social-link">Instagram</a>
+    <a href="https://www.tiktok.com/@layerlinemotorsport" target="_blank" rel="noopener" class="social-link">TikTok</a>
+    <a href="https://www.printables.com/@LayerLineMotorsport" target="_blank" rel="noopener" class="social-link">Printables</a>
+    <a href="https://makerworld.com/@LayerLineMotorsport" target="_blank" rel="noopener" class="social-link">MakerWorld</a>
+  </div>
+  <p>&copy; 2026 Layer Line Motorsport &bull; Built in Queensland, Australia</p>
+</footer>
+
+</body>
+</html>
