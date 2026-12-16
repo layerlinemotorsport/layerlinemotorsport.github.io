@@ -1,464 +1,642 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Layer Line Motorsport | 3D Printing & Sim Racing</title>
-    <link rel="icon" type="image/jpeg" href="logo.jpg">
-    <style>
-        :root {
-            --bg-dark: #0e0e10;
-            --card-bg: #18181b;
-            --card-border: #2a2a2e;
-            --accent-red: #e10600;
-            --accent-red-hover: #ff1e17;
-            --text-main: #f4f4f5;
-            --text-muted: #a1a1aa;
-        }
-        * {
-            box-sizing: border-box;
-            margin: 0;
-            padding: 0;
-        }
-        html, body {
-            width: 100%;
-            max-width: 100%;
-            overflow-x: hidden;
-            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
-            background-color: var(--bg-dark);
-            color: var(--text-main);
-            line-height: 1.6;
-        }
-        .sr-only {
-            position: absolute;
-            width: 1px;
-            height: 1px;
-            padding: 0;
-            margin: -1px;
-            overflow: hidden;
-            clip: rect(0, 0, 0, 0);
-            border: 0;
-        }
-        header {
-            width: 100%;
-            background: #141417;
-            border-bottom: 2px solid var(--accent-red);
-            padding-bottom: 2rem;
-            text-align: center;
-        }
-        .banner-wrap {
-            width: 100%;
-            aspect-ratio: 16 / 5;
-            min-height: 120px;
-            max-height: 280px;
-            overflow: hidden;
-            background: linear-gradient(135deg, #1b1b1f 0%, #0e0e10 100%);
-            border-bottom: 1px solid var(--card-border);
-        }
-        .banner-wrap img {
-            width: 100%;
-            height: 100%;
-            object-fit: cover;
-            object-position: center;
-            display: block;
-        }
-        .profile-bar {
-            width: 100%;
-            max-width: 960px;
-            margin: 0 auto;
-            padding: 0 1.25rem;
-            display: flex;
-            flex-direction: column;
-            align-items: center;
-        }
-        .avatar-wrap {
-            width: 104px;
-            height: 104px;
-            border-radius: 50%;
-            border: 4px solid var(--bg-dark);
-            outline: 2px solid var(--accent-red);
-            background-color: #18181b;
-            overflow: hidden;
-            margin-top: -52px;
-            margin-bottom: 1rem;
-            box-shadow: 0 8px 24px rgba(0, 0, 0, 0.65);
-        }
-        .avatar-wrap img {
-            width: 100%;
-            height: 100%;
-            object-fit: cover;
-            display: block;
-        }
-        .bio-text {
-            max-width: 680px;
-            color: var(--text-muted);
-            font-size: 1rem;
-            margin-bottom: 1.4rem;
-        }
-        .cta-row {
-            display: flex;
-            flex-wrap: wrap;
-            gap: 0.75rem;
-            justify-content: center;
-            margin-bottom: 1.25rem;
-        }
-        .btn-primary {
-            background-color: var(--accent-red);
-            color: #fff;
-            text-decoration: none;
-            font-weight: 700;
-            padding: 0.75rem 1.4rem;
-            border-radius: 6px;
-            transition: background 0.2s ease;
-            display: inline-flex;
-            align-items: center;
-            gap: 0.45rem;
-        }
-        .btn-primary:hover {
-            background-color: var(--accent-red-hover);
-        }
-        .social-links {
-            display: flex;
-            flex-wrap: wrap;
-            gap: 0.55rem;
-            justify-content: center;
-        }
-        .social-links a {
-            color: var(--text-main);
-            text-decoration: none;
-            font-size: 0.88rem;
-            font-weight: 600;
-            background: var(--card-bg);
-            border: 1px solid var(--card-border);
-            padding: 0.45rem 0.9rem;
-            border-radius: 999px;
-            transition: border-color 0.2s ease, color 0.2s ease;
-        }
-        .social-links a:hover {
-            border-color: var(--accent-red);
-            color: #fff;
-        }
-        main {
-            width: 100%;
-            max-width: 960px;
-            margin: 1.75rem auto;
-            padding: 0 1rem;
-            display: grid;
-            grid-template-columns: minmax(0, 1fr);
-            gap: 1.5rem;
-        }
-        section {
-            min-width: 0;
-            background: var(--card-bg);
-            border: 1px solid var(--card-border);
-            border-radius: 10px;
-            padding: 1.25rem;
-        }
-        h2 {
-            font-size: 1.15rem;
-            text-transform: uppercase;
-            letter-spacing: 0.04em;
-            margin-bottom: 1rem;
-            padding-bottom: 0.5rem;
-            border-bottom: 1px solid var(--card-border);
-            display: flex;
-            align-items: center;
-            gap: 0.5rem;
-        }
-        h2::before {
-            content: "";
-            display: inline-block;
-            width: 4px;
-            height: 1.1em;
-            background: var(--accent-red);
-            border-radius: 2px;
-            flex-shrink: 0;
-        }
-        .video-grid,
-        .gallery-grid {
-            display: grid;
-            grid-template-columns: repeat(3, minmax(0, 1fr));
-            gap: 1rem;
-        }
-        .specs-grid {
-            display: grid;
-            grid-template-columns: repeat(2, minmax(0, 1fr));
-            gap: 0.85rem;
-        }
-        .video-slot {
-            background: #111114;
-            border: 1px dashed #38383f;
-            border-radius: 8px;
-            aspect-ratio: 16 / 9;
-            display: flex;
-            flex-direction: column;
-            align-items: center;
-            justify-content: center;
-            text-align: center;
-            padding: 1rem;
-            color: var(--text-muted);
-            font-size: 0.9rem;
-            overflow: hidden;
-        }
-        .video-slot strong {
-            color: var(--text-main);
-            display: block;
-            margin-bottom: 0.25rem;
-        }
-        .video-slot iframe {
-            width: 100%;
-            height: 100%;
-            border: 0;
-        }
-        .photo-slot {
-            position: relative;
-            background: #111114;
-            border: 1px dashed #38383f;
-            border-radius: 8px;
-            aspect-ratio: 4 / 3;
-            display: flex;
-            flex-direction: column;
-            align-items: center;
-            justify-content: center;
-            text-align: center;
-            padding: 1rem;
-            color: var(--text-muted);
-            font-size: 0.88rem;
-            overflow: hidden;
-        }
-        .photo-slot img {
-            position: absolute;
-            inset: 0;
-            width: 100%;
-            height: 100%;
-            object-fit: cover;
-            display: block;
-            z-index: 2;
-        }
-        .photo-slot strong {
-            color: var(--text-main);
-            display: block;
-            margin-bottom: 0.25rem;
-        }
-        .photo-slot code {
-            background: #1d1d22;
-            color: #e4e4e7;
-            padding: 0.15rem 0.4rem;
-            border-radius: 4px;
-            font-size: 0.8rem;
-            margin-top: 0.35rem;
-        }
-        .spec-card {
-            background: #121215;
-            border: 1px solid var(--card-border);
-            border-radius: 8px;
-            padding: 0.95rem;
-        }
-        .spec-label {
-            font-size: 0.75rem;
-            text-transform: uppercase;
-            letter-spacing: 0.06em;
-            color: var(--accent-red);
-            font-weight: 700;
-            margin-bottom: 0.2rem;
-        }
-        .spec-value {
-            font-size: 0.98rem;
-            font-weight: 600;
-            color: var(--text-main);
-        }
-        .spec-sub {
-            font-size: 0.83rem;
-            color: var(--text-muted);
-            margin-top: 0.2rem;
-        }
-        pre {
-            width: 100%;
-            max-width: 100%;
-            background: #0b0b0d;
-            border: 1px solid var(--card-border);
-            border-radius: 8px;
-            padding: 0.9rem;
-            overflow-x: auto;
-            font-size: 0.8rem;
-            color: #e4e4e7;
-            margin-top: 0.75rem;
-        }
-        footer {
-            width: 100%;
-            text-align: center;
-            padding: 2rem 1.25rem 3rem;
-            color: var(--text-muted);
-            font-size: 0.88rem;
-            border-top: 1px solid var(--card-border);
-            margin-top: 1.5rem;
-        }
-        footer .social-links {
-            margin-bottom: 1rem;
-        }
-        @media (max-width: 700px) {
-            .video-grid,
-            .gallery-grid {
-                grid-template-columns: 1fr;
-            }
-            .specs-grid {
-                grid-template-columns: 1fr;
-            }
-            .banner-wrap {
-                aspect-ratio: 16 / 6;
-            }
-            .avatar-wrap {
-                width: 92px;
-                height: 92px;
-                margin-top: -46px;
-            }
-        }
-    </style>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Layer Line Motorsport | 3D Printed Sim Rigs &amp; High-Torque Track Runs</title>
+  <link rel="icon" type="image/jpeg" href="logo.jpg" />
+  <style>
+    :root {
+      --bg: #0f0f10;
+      --surface: #18181b;
+      --surface-alt: #222226;
+      --border: #2e2e34;
+      --red: #e10600;
+      --red-hover: #ff1e18;
+      --text: #f4f4f6;
+      --muted: #a1a1aa;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html, body {
+      max-width: 100%;
+      overflow-x: hidden;
+      background-color: var(--bg);
+      color: var(--text);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      line-height: 1.6;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    .sr-only {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      padding: 0;
+      margin: -1px;
+      overflow: hidden;
+      clip: rect(0, 0, 0, 0);
+      white-space: nowrap;
+      border: 0;
+    }
+
+    /* Header & Banner */
+    header {
+      background: var(--surface);
+      border-bottom: 2px solid var(--red);
+      padding-bottom: 1.75rem;
+    }
+
+    .banner-wrap {
+      width: 100%;
+      max-height: 280px;
+      overflow: hidden;
+      background: #141416;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .banner-wrap img {
+      width: 100%;
+      height: auto;
+      display: block;
+      object-fit: cover;
+    }
+
+    .profile-bar {
+      max-width: 1060px;
+      margin: 0 auto;
+      padding: 0 1.25rem;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+    }
+
+    .avatar-wrap {
+      width: 108px;
+      height: 108px;
+      border-radius: 50%;
+      border: 4px solid var(--red);
+      background: #141416;
+      overflow: hidden;
+      margin-top: -54px;
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.65);
+      flex-shrink: 0;
+    }
+
+    .avatar-wrap img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .bio {
+      max-width: 680px;
+      margin: 1rem auto 1.25rem;
+      color: var(--muted);
+      font-size: 0.98rem;
+    }
+
+    .cta-row {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 0.65rem;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 0.6rem 1.15rem;
+      border-radius: 6px;
+      font-weight: 700;
+      font-size: 0.88rem;
+      letter-spacing: 0.03em;
+      transition: background 0.15s ease, transform 0.15s ease;
+    }
+
+    .btn-primary {
+      background: var(--red);
+      color: #fff;
+    }
+
+    .btn-primary:hover {
+      background: var(--red-hover);
+      transform: translateY(-1px);
+    }
+
+    .btn-secondary {
+      background: var(--surface-alt);
+      border: 1px solid var(--border);
+      color: var(--text);
+    }
+
+    .btn-secondary:hover {
+      border-color: var(--red);
+    }
+
+    /* Main Layout */
+    main {
+      max-width: 1060px;
+      margin: 0 auto;
+      padding: 2rem 1.25rem 3.5rem;
+      min-width: 0;
+    }
+
+    section {
+      margin-bottom: 2.75rem;
+      min-width: 0;
+    }
+
+    .section-title {
+      font-size: 1.15rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      padding-left: 0.75rem;
+      border-left: 4px solid var(--red);
+      margin-bottom: 1.15rem;
+    }
+
+    /* Grids */
+    .grid-3 {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 1.15rem;
+    }
+
+    .grid-4 {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 1rem;
+    }
+
+    /* Cards */
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 1.1rem;
+      min-width: 0;
+    }
+
+    .card h3 {
+      font-size: 0.98rem;
+      margin-bottom: 0.35rem;
+      color: #fff;
+    }
+
+    .card p {
+      font-size: 0.88rem;
+      color: var(--muted);
+    }
+
+    .spec-label {
+      font-size: 0.72rem;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--red);
+      font-weight: 700;
+      margin-bottom: 0.25rem;
+    }
+
+    /* Video Slots */
+    .video-box {
+      position: relative;
+      width: 100%;
+      aspect-ratio: 16 / 9;
+      background: var(--surface-alt);
+      border: 1px dashed var(--border);
+      border-radius: 8px;
+      margin-bottom: 0.75rem;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 1rem;
+      overflow: hidden;
+    }
+
+    .video-box iframe {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      border: 0;
+    }
+
+    .ep-tag {
+      display: inline-block;
+      font-size: 0.72rem;
+      font-weight: 800;
+      letter-spacing: 0.08em;
+      color: var(--red);
+      text-transform: uppercase;
+      margin-bottom: 0.25rem;
+    }
+
+    /* Gallery Cards (Clickable Lightbox) */
+    .gallery-card {
+      padding: 0;
+      overflow: hidden;
+      cursor: pointer;
+      transition: border-color 0.2s ease, transform 0.2s ease;
+    }
+
+    .gallery-card:hover {
+      border-color: var(--red);
+      transform: translateY(-2px);
+    }
+
+    .gallery-thumb {
+      position: relative;
+      width: 100%;
+      aspect-ratio: 4 / 3;
+      background: var(--surface-alt);
+      overflow: hidden;
+    }
+
+    .gallery-thumb img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+      transition: transform 0.25s ease;
+    }
+
+    .gallery-card:hover .gallery-thumb img {
+      transform: scale(1.03);
+    }
+
+    .zoom-badge {
+      position: absolute;
+      bottom: 0.55rem;
+      right: 0.55rem;
+      background: rgba(15, 15, 16, 0.82);
+      color: #fff;
+      border: 1px solid rgba(255, 255, 255, 0.18);
+      font-size: 0.72rem;
+      font-weight: 700;
+      padding: 0.28rem 0.55rem;
+      border-radius: 5px;
+      letter-spacing: 0.03em;
+      backdrop-filter: blur(4px);
+    }
+
+    .gallery-caption {
+      padding: 0.85rem 1rem;
+    }
+
+    /* Lightbox Modal */
+    .lightbox {
+      position: fixed;
+      inset: 0;
+      z-index: 9999;
+      background: rgba(8, 8, 10, 0.94);
+      display: none;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 1rem;
+      backdrop-filter: blur(6px);
+    }
+
+    .lightbox.open {
+      display: flex;
+    }
+
+    .lightbox-top {
+      width: 100%;
+      max-width: 1100px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 0.65rem;
+      gap: 1rem;
+    }
+
+    .lightbox-title {
+      font-size: 0.95rem;
+      font-weight: 700;
+      color: #fff;
+    }
+
+    .lightbox-close {
+      background: var(--red);
+      color: #fff;
+      border: none;
+      border-radius: 6px;
+      padding: 0.45rem 0.9rem;
+      font-size: 0.85rem;
+      font-weight: 800;
+      cursor: pointer;
+    }
+
+    .lightbox-close:hover {
+      background: var(--red-hover);
+    }
+
+    .lightbox-img-wrap {
+      position: relative;
+      max-width: 1100px;
+      max-height: 78vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .lightbox-img-wrap img {
+      max-width: 100%;
+      max-height: 78vh;
+      width: auto;
+      height: auto;
+      object-fit: contain;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      box-shadow: 0 12px 40px rgba(0, 0, 0, 0.85);
+    }
+
+    .lightbox-nav {
+      display: flex;
+      gap: 0.75rem;
+      margin-top: 0.85rem;
+    }
+
+    .lightbox-btn {
+      background: var(--surface-alt);
+      color: #fff;
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      padding: 0.5rem 1.1rem;
+      font-size: 0.85rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .lightbox-btn:hover {
+      border-color: var(--red);
+    }
+
+    /* Code Block */
+    .code-header {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 0.5rem;
+      margin-bottom: 0.65rem;
+    }
+
+    pre {
+      background: #111114;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 1rem;
+      overflow-x: auto;
+      max-width: 100%;
+      font-size: 0.8rem;
+      color: #e4e4e7;
+    }
+
+    footer {
+      border-top: 1px solid var(--border);
+      padding: 1.75rem 1.25rem;
+      text-align: center;
+      color: var(--muted);
+      font-size: 0.85rem;
+    }
+
+    .footer-links {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 1rem;
+      margin-bottom: 0.75rem;
+    }
+
+    .footer-links a:hover {
+      color: var(--red);
+    }
+
+    @media (max-width: 760px) {
+      .grid-3, .grid-4 {
+        grid-template-columns: 1fr;
+      }
+      .avatar-wrap {
+        width: 92px;
+        height: 92px;
+        margin-top: -46px;
+      }
+    }
+  </style>
 </head>
 <body>
-    <header>
-        <h1 class="sr-only">Layer Line Motorsport</h1>
-        <div class="banner-wrap">
-            <img src="banner.jpg" alt="Layer Line Motorsport Banner" onerror="this.style.display='none'">
+
+  <header>
+    <h1 class="sr-only">Layer Line Motorsport</h1>
+    <div class="banner-wrap">
+      <img src="banner.jpg" alt="Layer Line Motorsport Banner" onerror="this.parentElement.style.display='none'" />
+    </div>
+    <div class="profile-bar">
+      <div class="avatar-wrap">
+        <img src="logo.jpg" alt="Layer Line Motorsport Logo" onerror="this.parentElement.style.display='none'" />
+      </div>
+      <p class="bio">
+        Where 3D printing meets high-torque sim racing. Custom CAD &amp; Rapid PETG cockpit fabrication,
+        1800R sculpted dash builds, and raw 21Nm direct-drive track runs.
+      </p>
+      <div class="cta-row">
+        <a class="btn btn-primary" href="https://www.youtube.com/@LayerLineMotorsport?sub_confirmation=1" target="_blank" rel="noopener">Subscribe on YouTube</a>
+        <a class="btn btn-secondary" href="https://www.instagram.com/LayerLineMotorsport" target="_blank" rel="noopener">Instagram</a>
+        <a class="btn btn-secondary" href="https://www.tiktok.com/@LayerLineMotorsport" target="_blank" rel="noopener">TikTok</a>
+        <a class="btn btn-secondary" href="https://www.printables.com/@LayerLineMotorsport" target="_blank" rel="noopener">Printables</a>
+        <a class="btn btn-secondary" href="https://makerworld.com/@LayerLineMotorsport" target="_blank" rel="noopener">MakerWorld</a>
+      </div>
+    </div>
+  </header>
+
+  <main>
+
+    <!-- Featured Videos -->
+    <section>
+      <h2 class="section-title">Latest Builds &amp; Track Runs</h2>
+      <div class="grid-3">
+        <div class="card">
+          <div class="video-box">
+            <!-- <iframe src="https://www.youtube.com/embed/VIDEO_ID_1" allowfullscreen></iframe> -->
+            <span class="ep-tag">Episode 01 • Coming Soon</span>
+            <strong>1800R 3D-Printed Sim Dash</strong>
+            <p>Splitting, prepping &amp; bonding Rapid PETG modules.</p>
+          </div>
+          <h3>Custom 1800R Sculpted Dash</h3>
+          <p>Full multi-piece assembly on the Flashforge Adventurer 5M Pro.</p>
         </div>
-        <div class="profile-bar">
-            <div class="avatar-wrap">
-                <img src="logo.jpg" alt="Layer Line Motorsport Logo" onerror="this.style.display='none'">
-            </div>
-            <p class="bio-text">
-                Where 3D printing meets high-torque sim racing. Custom DIY cockpit builds, modular 3D-printed sim hardware, and onboard track runs on a 21Nm direct-drive rig.
-            </p>
-            <div class="cta-row">
-                <a class="btn-primary" href="https://www.youtube.com/@LayerLineMotorsport?sub_confirmation=1" target="_blank" rel="noopener">
-                    &#9654; Subscribe @LayerLineMotorsport
-                </a>
-            </div>
-            <nav class="social-links" aria-label="Social and 3D Model Links">
-                <a href="https://www.youtube.com/@LayerLineMotorsport" target="_blank" rel="noopener">YouTube</a>
-                <a href="https://www.instagram.com/layerlinemotorsport" target="_blank" rel="noopener">Instagram</a>
-                <a href="https://www.tiktok.com/@layerlinemotorsport" target="_blank" rel="noopener">TikTok</a>
-                <a href="https://www.printables.com/@LayerLineMotorsport" target="_blank" rel="noopener">Printables</a>
-                <a href="https://makerworld.com/@LayerLineMotorsport" target="_blank" rel="noopener">MakerWorld</a>
-            </nav>
+
+        <div class="card">
+          <div class="video-box">
+            <!-- <iframe src="https://www.youtube.com/embed/VIDEO_ID_2" allowfullscreen></iframe> -->
+            <span class="ep-tag">Episode 02 • Coming Soon</span>
+            <strong>21Nm Torque Stress Test</strong>
+            <p>Testing 4-minute epoxy seams under heavy FFB.</p>
+          </div>
+          <h3>MOZA R21 Ultra Shake-Down</h3>
+          <p>Testing dash rigidity and mounts on high-load kerbs.</p>
         </div>
-    </header>
 
-    <main>
-        <section>
-            <h2>Latest Builds &amp; Onboard Runs</h2>
-            <div class="video-grid">
-                <div class="video-slot">
-                    <!-- <iframe src="https://www.youtube.com/embed/VIDEO_ID_1" title="Build Video 1" allowfullscreen></iframe> -->
-                    <strong>Episode 01 — Coming Soon</strong>
-                    <span>Custom 3D-Printed 1800R Sim Dash Assembly</span>
-                </div>
-                <div class="video-slot">
-                    <!-- <iframe src="https://www.youtube.com/embed/VIDEO_ID_2" title="Build Video 2" allowfullscreen></iframe> -->
-                    <strong>Episode 02 — Coming Soon</strong>
-                    <span>21Nm Direct Drive Stress &amp; Flex Test</span>
-                </div>
-                <div class="video-slot">
-                    <!-- <iframe src="https://www.youtube.com/embed/VIDEO_ID_3" title="Build Video 3" allowfullscreen></iframe> -->
-                    <strong>Episode 03 — Coming Soon</strong>
-                    <span>49" Super-Ultrawide Cockpit POV Run</span>
-                </div>
-            </div>
-        </section>
+        <div class="card">
+          <div class="video-box">
+            <!-- <iframe src="https://www.youtube.com/embed/VIDEO_ID_3" allowfullscreen></iframe> -->
+            <span class="ep-tag">Episode 03 • Coming Soon</span>
+            <strong>49" Super-Ultrawide POV</strong>
+            <p>Onboard touge &amp; track runs on the XG49VQ.</p>
+          </div>
+          <h3>32:9 Cockpit POV Laps</h3>
+          <p>Raw onboard telemetry and custom dash in action.</p>
+        </div>
+      </div>
+    </section>
 
-        <section>
-            <h2>Build &amp; Setup Gallery</h2>
-            <div class="gallery-grid">
-                <div class="photo-slot">
-                    <img src="rig.jpg" alt="Sim Racing Cockpit Setup" onerror="this.style.display='none'">
-                    <strong>Cockpit &amp; 49" Ultrawide</strong>
-                    <span>Upload image to GitHub as</span>
-                    <code>rig.jpg</code>
-                </div>
-                <div class="photo-slot">
-                    <img src="dash.jpg" alt="3D Printed 1800R Sim Dash" onerror="this.style.display='none'">
-                    <strong>3D-Printed 1800R Dash</strong>
-                    <span>Upload image to GitHub as</span>
-                    <code>dash.jpg</code>
-                </div>
-                <div class="photo-slot">
-                    <img src="pc.jpg" alt="Thermaltake Tower 500 White PC Build" onerror="this.style.display='none'">
-                    <strong>Thermaltake Tower 500 PC</strong>
-                    <span>Upload image to GitHub as</span>
-                    <code>pc.jpg</code>
-                </div>
-            </div>
-        </section>
+    <!-- Clickable Build & Setup Gallery -->
+    <section>
+      <h2 class="section-title">Build &amp; Setup Gallery</h2>
+      <div class="grid-3">
+        <div class="card gallery-card" onclick="openLightbox(0)" role="button" tabindex="0" aria-label="View full size photo of 40120 Sim Rig & 49-inch Display">
+          <div class="gallery-thumb">
+            <img src="rig.jpg" alt="40120 Aluminum Profile Sim Rig with 49-inch Curved Monitor" />
+            <span class="zoom-badge">Tap to expand</span>
+          </div>
+          <div class="gallery-caption">
+            <h3>40120 Cockpit &amp; 49" Display</h3>
+            <p>Full rig layout with MOZA R21 Ultra and ASUS ROG XG49VQ.</p>
+          </div>
+        </div>
 
-        <section>
-            <h2>Cockpit &amp; Fabrication Loadout</h2>
-            <div class="specs-grid">
-                <div class="spec-card">
-                    <div class="spec-label">Wheelbase</div>
-                    <div class="spec-value">MOZA R21 Ultra</div>
-                    <div class="spec-sub">21Nm Direct Drive Force Feedback</div>
-                </div>
-                <div class="spec-card">
-                    <div class="spec-label">Display</div>
-                    <div class="spec-value">ASUS ROG Strix XG49VQ</div>
-                    <div class="spec-sub">49" Curved Super-Ultrawide (32:9)</div>
-                </div>
-                <div class="spec-card">
-                    <div class="spec-label">3D Printer</div>
-                    <div class="spec-value">Flashforge Adventurer 5M Pro</div>
-                    <div class="spec-sub">Rapid PETG &bull; 0.6mm Nozzle</div>
-                </div>
-                <div class="spec-card">
-                    <div class="spec-label">Current Project</div>
-                    <div class="spec-value">Modular 1800R Sim Dash</div>
-                    <div class="spec-sub">Multi-part stepped lap-joint build</div>
-                </div>
-            </div>
-        </section>
+        <div class="card gallery-card" onclick="openLightbox(1)" role="button" tabindex="0" aria-label="View full size photo of 1800R 3D-Printed Rapid PETG Dash">
+          <div class="gallery-thumb">
+            <img src="dash.jpg" alt="Custom 1800R 3D-Printed Rapid PETG Sim Racing Dash" />
+            <span class="zoom-badge">Tap to expand</span>
+          </div>
+          <div class="gallery-caption">
+            <h3>1800R Rapid PETG Dash</h3>
+            <p>Multi-section sculpted dash bonded with stepped lap joints.</p>
+          </div>
+        </div>
 
-        <section>
-            <h2>PC &amp; Peripherals Specs</h2>
-            <div class="specs-grid">
-                <div class="spec-card">
-                    <div class="spec-label">Processor</div>
-                    <div class="spec-value">AMD Ryzen 7 7700X</div>
-                    <div class="spec-sub">8-Core / 16-Thread AM5 CPU</div>
-                </div>
-                <div class="spec-card">
-                    <div class="spec-label">Graphics Card</div>
-                    <div class="spec-value">MSI Ventus RTX 4070</div>
-                    <div class="spec-sub">12GB GDDR6X GPU</div>
-                </div>
-                <div class="spec-card">
-                    <div class="spec-label">Memory</div>
-                    <div class="spec-value">32GB DDR5 6400MHz</div>
-                    <div class="spec-sub">High-Speed Dual-Channel RAM</div>
-                </div>
-                <div class="spec-card">
-                    <div class="spec-label">Case</div>
-                    <div class="spec-value">Thermaltake Tower 500</div>
-                    <div class="spec-sub">Snow / White Mid-Tower Showcase</div>
-                </div>
-                <div class="spec-card">
-                    <div class="spec-label">Display</div>
-                    <div class="spec-value">ASUS ROG Strix XG49VQ</div>
-                    <div class="spec-sub">49" 1800R Curved 144Hz Ultrawide</div>
-                </div>
-                <div class="spec-card">
-                    <div class="spec-label">Keyboard &amp; Mouse</div>
-                    <div class="spec-value">Corsair K65 &amp; Razer Basilisk V3</div>
-                    <div class="spec-sub">Matching White Edition Peripherals</div>
-                </div>
-            </div>
-        </section>
+        <div class="card gallery-card" onclick="openLightbox(2)" role="button" tabindex="0" aria-label="View full size photo of Thermaltake Tower 500 White Sim PC">
+          <div class="gallery-thumb">
+            <img src="pc.jpg" alt="Thermaltake Tower 500 White Sim Racing PC Build" />
+            <span class="zoom-badge">Tap to expand</span>
+          </div>
+          <div class="gallery-caption">
+            <h3>Thermaltake Tower 500 Rig</h3>
+            <p>Ryzen 7 7700X &amp; RTX 4070 custom white showcase build.</p>
+          </div>
+        </div>
+      </div>
+    </section>
 
-        <section>
-            <h2>3D-Printable Dash Badge (OpenSCAD)</h2>
-            <p style="color: var(--text-muted); font-size: 0.92rem;">
-                Copy into OpenSCAD, render (F6), and add a filament color swap at <strong>Z = 2.0mm</strong> for a two-tone black &amp; red emblem.
-            </p>
-            <pre><code>// Layer Line Motorsport - 3D Printable Dash Badge (75mm x 22mm x 3.2mm)
+    <!-- Cockpit & Fabrication Loadout -->
+    <section>
+      <h2 class="section-title">Cockpit &amp; Fabrication Loadout</h2>
+      <div class="grid-4">
+        <div class="card">
+          <div class="spec-label">Direct Drive</div>
+          <h3>MOZA R21 Ultra</h3>
+          <p>21Nm peak torque direct-drive wheelbase.</p>
+        </div>
+        <div class="card">
+          <div class="spec-label">Chassis</div>
+          <h3>40120 Profile Rig</h3>
+          <p>Heavy-duty extruded aluminum cockpit frame.</p>
+        </div>
+        <div class="card">
+          <div class="spec-label">3D Printer</div>
+          <h3>Flashforge 5M Pro</h3>
+          <p>High-speed CoreXY enclosed printer with 0.6mm nozzle.</p>
+        </div>
+        <div class="card">
+          <div class="spec-label">Materials</div>
+          <h3>Rapid PETG &amp; Epoxy</h3>
+          <p>Matte Black &amp; Racing Red PETG bonded with 4-min epoxy.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- PC & Peripherals Specs -->
+    <section>
+      <h2 class="section-title">PC &amp; Peripherals Specs</h2>
+      <div class="grid-4">
+        <div class="card">
+          <div class="spec-label">Processor</div>
+          <h3>AMD Ryzen 7 7700X</h3>
+          <p>8-Core / 16-Thread AM5 gaming CPU.</p>
+        </div>
+        <div class="card">
+          <div class="spec-label">Graphics</div>
+          <h3>MSI Ventus RTX 4070</h3>
+          <p>High-FPS 32:9 super-ultrawide sim rendering.</p>
+        </div>
+        <div class="card">
+          <div class="spec-label">Memory</div>
+          <h3>32GB DDR5 6400MHz</h3>
+          <p>High-bandwidth dual-channel memory kit.</p>
+        </div>
+        <div class="card">
+          <div class="spec-label">Chassis</div>
+          <h3>Thermaltake Tower 500</h3>
+          <p>Vertical panoramic white showcase case.</p>
+        </div>
+        <div class="card">
+          <div class="spec-label">Display</div>
+          <h3>ASUS ROG Strix XG49VQ</h3>
+          <p>49" curved 32:9 super-ultrawide monitor.</p>
+        </div>
+        <div class="card">
+          <div class="spec-label">Keyboard</div>
+          <h3>Corsair K65 White</h3>
+          <p>Compact tenkeyless mechanical keyboard.</p>
+        </div>
+        <div class="card">
+          <div class="spec-label">Mouse</div>
+          <h3>Razer Basilisk V3 White</h3>
+          <p>Ergonomic wired gaming mouse.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- OpenSCAD Dash Badge -->
+    <section>
+      <div class="code-header">
+        <h2 class="section-title" style="margin-bottom:0;">3D-Printable Dash Badge (OpenSCAD)</h2>
+        <button class="btn btn-secondary" onclick="copyScad()">Copy .SCAD Code</button>
+      </div>
+      <p style="color:var(--muted); font-size:0.88rem; margin-bottom:0.85rem;">
+        Paste into OpenSCAD, render (F6), and export STL. Pause at <strong>Z = 2.0mm</strong> (Black &rarr; Red) and <strong>Z = 3.0mm</strong> (Red &rarr; White).
+      </p>
+      <pre id="scad-code">// Layer Line Motorsport - 3-Color Stepped Intro &amp; Dash Badge (100mm x 30mm)
+// Pause 1 at Z = 2.0mm (Layer 11 @ 0.2mm): Black PETG -&gt; Red PETG
+// Pause 2 at Z = 3.0mm (Layer 16 @ 0.2mm): Red PETG -&gt; White PLA
+
 $fn = 64;
-badge_w = 75; badge_h = 22; base_t = 2.0; raise_t = 1.2; corner_r = 3.0;
+
+badge_w  = 100;
+badge_h  = 30;
+base_t   = 2.0;   // Layer 1 (Black PETG)
+red_t    = 1.0;   // Layer 2 (Red PETG: 2.0mm -&gt; 3.0mm)
+white_t  = 1.0;   // Layer 3 (White PLA:  3.0mm -&gt; 4.0mm)
+corner_r = 4.0;
 
 module rounded_plate(w, h, r, t) {
     linear_extrude(height = t)
@@ -466,37 +644,119 @@ module rounded_plate(w, h, r, t) {
             square([w, h], center = true);
 }
 
+// 1. Base Plate (0.0mm to 2.0mm - Black PETG)
 color("#1a1a1a")
 rounded_plate(badge_w, badge_h, corner_r, base_t);
 
+// 2. Red Layer (2.0mm to 3.0mm - Border, Stripes &amp; "MOTORSPORT")
 color("#e10600")
-translate([0, 0, base_t])
-difference() {
-    rounded_plate(badge_w - 2.4, badge_h - 2.4, corner_r - 0.8, raise_t);
-    rounded_plate(badge_w - 4.0, badge_h - 4.0, corner_r - 1.4, raise_t + 0.2);
+translate([0, 0, base_t]) {
+    difference() {
+        rounded_plate(badge_w - 3.0, badge_h - 3.0, corner_r - 1.0, red_t);
+        rounded_plate(badge_w - 5.4, badge_h - 5.4, corner_r - 1.8, red_t + 0.2);
+    }
+    translate([-36, 0, 0])
+    linear_extrude(height = red_t) {
+        for (i = [-1, 0, 1]) {
+            translate([i * 4.2, 0])
+                polygon(points = [[-1.5, -8.5], [1.2, -8.5], [4.5, 8.5], [1.8, 8.5]]);
+        }
+    }
+    translate([8.0, -5.6, 0])
+    linear_extrude(height = red_t)
+        text("MOTORSPORT", size = 5.3, font = "Liberation Sans:style=Bold Italic", halign = "center", valign = "center", spacing = 1.12);
 }
 
+// 3. White Layer (3.0mm to 4.0mm - "LAYER LINE" Headline)
 color("#ffffff")
-translate([6.5, 2.6, base_t])
-linear_extrude(height = raise_t)
-    text("LAYER LINE", size = 5.4, font = "Liberation Sans:style=Bold Italic", halign = "center", valign = "center");
+translate([8.5, 3.6, base_t + red_t])
+linear_extrude(height = white_t)
+    text("LAYER LINE", size = 7.2, font = "Liberation Sans:style=Bold Italic", halign = "center", valign = "center", spacing = 1.05);</pre>
+    </section>
 
-color("#e10600")
-translate([6.0, -4.3, base_t])
-linear_extrude(height = raise_t)
-    text("MOTORSPORT", size = 4.0, font = "Liberation Sans:style=Bold Italic", halign = "center", valign = "center");</code></pre>
-        </section>
-    </main>
+  </main>
 
-    <footer>
-        <nav class="social-links" aria-label="Footer Links">
-            <a href="https://www.youtube.com/@LayerLineMotorsport" target="_blank" rel="noopener">YouTube</a>
-            <a href="https://www.instagram.com/layerlinemotorsport" target="_blank" rel="noopener">Instagram</a>
-            <a href="https://www.tiktok.com/@layerlinemotorsport" target="_blank" rel="noopener">TikTok</a>
-            <a href="https://www.printables.com/@LayerLineMotorsport" target="_blank" rel="noopener">Printables</a>
-            <a href="https://makerworld.com/@LayerLineMotorsport" target="_blank" rel="noopener">MakerWorld</a>
-        </nav>
-        <p>&copy; 2026 Layer Line Motorsport. Built &amp; printed from scratch.</p>
-    </footer>
+  <footer>
+    <div class="footer-links">
+      <a href="https://www.youtube.com/@LayerLineMotorsport" target="_blank" rel="noopener">YouTube</a>
+      <a href="https://www.instagram.com/LayerLineMotorsport" target="_blank" rel="noopener">Instagram</a>
+      <a href="https://www.tiktok.com/@LayerLineMotorsport" target="_blank" rel="noopener">TikTok</a>
+      <a href="https://www.printables.com/@LayerLineMotorsport" target="_blank" rel="noopener">Printables</a>
+      <a href="https://makerworld.com/@LayerLineMotorsport" target="_blank" rel="noopener">MakerWorld</a>
+    </div>
+    <p>&copy; 2026 Layer Line Motorsport. Built &amp; Printed in Queensland, Australia.</p>
+  </footer>
+
+  <!-- Full-Screen Image Lightbox Modal -->
+  <div class="lightbox" id="lightbox" onclick="handleBackdropClick(event)">
+    <div class="lightbox-top">
+      <span class="lightbox-title" id="lightbox-title">Image Preview</span>
+      <button class="lightbox-close" onclick="closeLightbox()" aria-label="Close preview">Close &times;</button>
+    </div>
+    <div class="lightbox-img-wrap">
+      <img id="lightbox-img" src="" alt="Full size preview" />
+    </div>
+    <div class="lightbox-nav">
+      <button class="lightbox-btn" onclick="changeSlide(-1)">&larr; Prev</button>
+      <button class="lightbox-btn" onclick="changeSlide(1)">Next &rarr;</button>
+    </div>
+  </div>
+
+  <script>
+    const galleryItems = [
+      { src: 'rig.jpg', title: '40120 Cockpit & 49" Display (MOZA R21 Ultra + ASUS ROG XG49VQ)' },
+      { src: 'dash.jpg', title: '1800R Rapid PETG Sculpted Sim Dash' },
+      { src: 'pc.jpg', title: 'Thermaltake Tower 500 White Build (Ryzen 7 7700X + RTX 4070)' }
+    ];
+
+    let currentIndex = 0;
+    const lightbox = document.getElementById('lightbox');
+    const lightboxImg = document.getElementById('lightbox-img');
+    const lightboxTitle = document.getElementById('lightbox-title');
+
+    function openLightbox(index) {
+      currentIndex = index;
+      updateLightbox();
+      lightbox.classList.add('open');
+      document.body.style.overflow = 'hidden';
+    }
+
+    function closeLightbox() {
+      lightbox.classList.remove('open');
+      document.body.style.overflow = '';
+    }
+
+    function changeSlide(step) {
+      currentIndex = (currentIndex + step + galleryItems.length) % galleryItems.length;
+      updateLightbox();
+    }
+
+    function updateLightbox() {
+      const item = galleryItems[currentIndex];
+      lightboxImg.src = item.src;
+      lightboxTitle.textContent = item.title;
+    }
+
+    function handleBackdropClick(e) {
+      if (e.target === lightbox || e.target.classList.contains('lightbox-img-wrap')) {
+        closeLightbox();
+      }
+    }
+
+    document.addEventListener('keydown', function(e) {
+      if (!lightbox.classList.contains('open')) return;
+      if (e.key === 'Escape') closeLightbox();
+      if (e.key === 'ArrowLeft') changeSlide(-1);
+      if (e.key === 'ArrowRight') changeSlide(1);
+    });
+
+    function copyScad() {
+      const code = document.getElementById('scad-code').innerText;
+      navigator.clipboard.writeText(code).then(() => {
+        alert('OpenSCAD badge code copied to clipboard!');
+      });
+    }
+  </script>
+
 </body>
 </html>
